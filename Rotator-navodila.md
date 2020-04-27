@@ -1,3 +1,325 @@
+
+                    DSP racunalnik: (5)
+                    ===================
+
+                    Matjaz Vidmar, YT3MV
+
+
+1. Kako naprej?
+---------------
+     V tem clanku bom opisal dva modula, ki se sicer
+uporabljata skupaj z DSP racunalnikom, nimata pa s samim
+digitalnim procesiranjem signalov neposredne zveze: vmesnik za
+antenski rotator in pekac za EPROMe. Vmesnik za antenski
+rotator prikljucimo med RS-232 racualnika in kontrolno skatlo
+antenskega rotatorja, zato bi ga lahko uporabili tudi skupaj
+s kaksnim drugim racunalnikom. Pekac za EPROMe pa je modul
+sandardne velikosti in ga vtaknemo v vodilo DSP racunalnika.
+     Od programske opreme si bomo tokrat ogledali programe,
+ki krmilijo opisane vmesnike in program PARROT. Vmesnik za
+antenski rotator sicer krmili ze opisani program TRACK, zato
+bojo tu opisani le ukazi in nacin delovanja programa samega
+vmesnika. Pekac za EPROMe krmili program EPR. Program PARROT
+je od vseh edini resnicni DSP program: skupaj s FM postajo in
+DSP racunalnikom lahko s tem programom naredimo povsem
+avtomatski repetitor-papigo.
+     Ker je opis in nacin delobvanja programov za sprejem in
+oddajo slik precej obsezen, bo to na vrsti v prihodnjih
+nadaljevanjih. Ker slike potrebujejo precej racunalniskega
+spomina, bo opisana tudi nova 1Mbyte RAM kartica.
+
+2. Hardware: vmesnik za rotator in pekac za EPROMe
+--------------------------------------------------
+     Preden zacnem z opisom vezja vmesnika za antenski rotator,
+si oglejmo, kaj naj ta vmesnik sploh pocne! Vecina
+radioamaterskih antenskih rotatorjev dela priblizno takole:
+rotator vrti antene z malim asinhronskim motorckom preko
+zobcenikov, povratno informacijo o smeri antene pa dobimo
+preko potenciometra. Komandna skatla obicajno vsebuje
+transformator za napajanje elektromotorja s 24V izmenicno
+napetostjo, stikala za vklop motorja v obeh smereh in
+instrument, ki kaze trenutno smer antene.
+     Za avtomatsko vodenje smeri antene z racunalnikom je treba
+zgraditi vmesnik, ki bo vkljuceval motorcek rotatorja v obe
+smeri in bo hkrati znal izmeriti napetost na potenciometru.
+Pri zasledovanju satelitov potrebujemo obicajno dva rotatorja,
+za azimut in elevacijo antene. Tak dvojni rotator je na primer
+Kenpro KR-5600, njegova komandna skatla pa ze razpolaga z
+vticnico za vmesnik, na kateri so na razpolago napetosti z
+obeh potenciometrov in stirje komandni vhodi za stiri releje,
+preko katerih vklapljamo oba motorja v obe smeri.
+     Elektricni nacrt vmesnika za rotator Kenpro KR-5600
+(oziroma Yaesu G-5600) je prikazan na Sliki 1. Vmesnik je
+prirejen za prikljucitev na RS-232 vrata racunalnika enostavno
+zaradi prilagodljivosti: tak vmesnik se lahko pogovarja s
+katerimkoli racunalnikom, bodoci antenski rotatorji pa bojo
+zelo verjetno ze sami vsebovali RS-232 vmesnik v komandni
+skatli.
+     Vmesnik vsebuje mikroracunalnik z mikroprocesorjem Z80CPU
+(CMOS izvedba), svojimi EPROM (27C64) in RAM (6116) pomnilniki,
+vzporedno vhodno-izhodno enoto 82C55 (uPD71055) in 8-bitnim A/D
+pretvornikom ADC0802. Z deljenjem frekvence kristalnega
+oscilatorja 10MHz dobi vezje vse potrebne taktne frekvence:
+2.5MHz za mikroprocesor Z80CPU in 625kHz za A/D pretovornik.
+     A/D pretvornik ima tudi svojo lastno 2.5V napetostno
+normalo LM336, merilno obmocje napetosti pa znasa od 0 do +5V.
+Ker mora vmesnik meriti vec razlicnih napetosti, se vhod A/D
+pretvornika preklaplja s pomocjo analognega pretikala 4066.
+Vezje 4066 omogoca preklapljanje med stirimi vhodi, od katerih
+se obicajno uporabljata le dva: VAZI in VEL. Programska oprema
+omogoca se odcitavanje napetosti na vhodih VAUX1 in VAUX2, kar
+pa za krmiljenje dvojnega antenskega rotatorja ne potrebujemo.
+     Ker komandna skatla ze vsebuje releje za vklapljanje
+motorckov, je vmesnik nacrtovan le za krmiljenje tuljavic
+relejev. Vhodno-izhodna enota 82C55 krmili sedem NPN darlington
+tranzistorjev v integriranem vezju ULN2004 (L204), od katerih
+lahko vsak preklaplja do 500mA toka. Seveda potrebujemo za
+krmiljenje stirih relejev v komandni skatli rotatorja le stiri
+tranzistorje, ostale tri izhode AUXOUT1, AUXOUT2 in AUXOUT3
+pa lahko uporabimo za kaj drugega.
+     RS-232 vrata vmesnika za rotator so izvedena povsem
+programsko, pri taktni frekvenci Z80CPU 2.5MHz deluje vmesnik
+s hitrostjo 9600bps in omejitvijo, da ne more hkrati sprejemati
+in oddajati podatkov. Sprejem podatkov na RS-232 je izveden
+preko prekinitev mikroprocesorja Z80CPU, kar olajsa pisanje
+ustrezne programske opreme. Zaradi enostavnosti izvedbe
+vmesnika je oddajni nivo signalov omejen na podrocje od 0 do
++5V, kar zadosca za vecino RS-232 sprejemnikov v racunalnikih.
+     Vmesnik vsebuje se lasten regulator napetosti napajanja
+7805. Ob uporabi CMOS izvedenk vseh uporabljenih integriranih
+vezij, tudi mikroprocesorja, pomnilnikov in vhodno-izhodne
+enote, je poraba vmesnika komaj 35mA. Zato 7805 ne potrebuje
+hladilnega rebra in je lahko kar privit na ploscico vmesnika,
+celoten vmesnik pa se lahko napaja kar iz komandne skatle
+rotatorja.
+     Vmesnik za antenski rotator je zgrajen na dvostranskem
+tiskanem vezju dimenzij 90X125mm. Gornja stran tiskanine je
+prikazana na Sliki 2., spodnja stran pa na Sliki 3. Kar se tice
+izbire in vgradnje sestavnih delov velja isto kot za ostale
+ploscice DSP racunalnika. Razporeditev sestavnih delov je
+prikazana na Sliki 4. Vmesnik seveda nima 64-polnega
+konektorja, saj ga ne prikljucimo naravnost na vodilo
+racunalnika.
+     Na ploscici vmesnika je en sam trimer za tocno nastavitev
+referencne napetosti A/D pretvornika. Razen tega trimerja
+pa je treba nastaviti se vsaj dva trimerja v komandni skatli
+rotatorja KR-5600 (obmocje napetosti z obeh potenciometrov)
+in vec konstant v programu racunalnika, da bo rotator hitro
+in tocno zavrtel antene v zeljeni polozaj.
+     Pri nacrtovanju pekaca za EPROMe se je treba najprej
+odlociti, koliko razlicnih vrst EPROMov bomo lahko z njim
+pekli. Popolnoma univerzalen pekac je seveda tehnicno
+neizvedljiv, saj obstaja nesteto vrst EPROMov in se vec
+razlicnih integriranih vezij takoimenovane programirne logike.
+Univerzalen pekac bi imel se to pomanjkljivost, da napacen ukaz
+(napacna izbira vrste EPROMa) pomeni zanesljivo unicenje
+integriranega vezja v podnozju.
+     Zato sem se odlocil za cimenostavnejsi pekac za najbolj
+uporabljane vrste EPROMov: 2764, 27128 in 27256 v vseh njihovih
+izvedenkah: programiranje z 21V ali 12.5V ter NMOS in CMOS
+inacic. Vsi ti EPROMi so vgrajeni v standardno ohisje z okencem
+in 28 nozicami. Za programiranje starejsih EPROMov manjse
+kapacitete (2716 in 2732) se da izdelati adapter za podnozje s
+24 nozicami, novejsi EPROMi vecje kapacitete pa se uporabljajo
+bolj poredko in imajo razen 27512 vsi vec kot 28 nozic.
+     Elektricni nacrt pekaca za EPROMe je prikazan na Sliki 5.
+Pekac vsebuje vzporedno vhodno-izhodno enoto 8255 (82C55 ali
+uPD71055), ki krmili vse ostale funkcije v pekacu, vkljucno
+z naslovnim stevcem (dve vezji 4024) in nastavljivim
+napajalnikom. Le ta po ukazu racunalnika nastavi razlicne
+napajalne napetosti za EPROM med citanjem, programiranjem
+oziroma preizkusom vsebine EPROMa ter popolnoma odklopi vse
+napetosti z vseh nozic, ko menjamo EPROM v podnozju.
+     Pekac je prirejen za programiranje EPROMov po hitrem
+postopku. Pri tem postopku je treba povecati napajalno
+napetost Vcc s standardnih +5V na +6V in dovesti programirno
+napetost Vpp 12.5V ali 21V. Racunalnik ponavlja programiranje
+vsake celice EPROMa v kratkih impulzih, vse dokler ne precita
+zeljene vrednosti, za tem pa doda se predpisani visek impulzov.
+Pri citanju oziroma preverjanjem vsebine EPROMa pa sta obe
+napajalni napetosti Vcc in Vpp enaki 4.5V.
+     Nenazadnje, vezje pekaca mora biti tudi pravilno
+nacrtovano, da ob nepredvidenem vklopu ali izklopu vezja ne
+poskoduje kakrsnekoli vrste EPROMa v podnozju. Zato vezje
+pekaca nujno rabi zanesljiv RESET in pravilno nacrtovan
+napajalnik. Tudi upori vezani zaporedno z vsemi nozicami
+EPROMa (razen napajanja) imajo zascitno nalogo, da s
+pokvarjenim EPROMom oziroma kratkim stikom ne bi poskodovali
+vezja pekaca.
+     Pekac za EPROMe je zgrajen na enostranskem tiskanem vezju
+dimenzij 120X170mm, ki je prikazano na Sliki 6. Razporeditev
+sestavnih delov pekaca je prikazana na Sliki 7. Kar se tice
+izbire in vgradnje sestavnih delov velja isto kot za ostale
+ploscice DSP racunalnika. Ker je tiskanina enostranska, je
+treba vgraditi tudi 5 zicnih mostickov. Ce vgradimo TEXTOOL
+podnozje za EPROMe na prednjo plosco skatle racunalnika in
+jo z zicami povezemo do ploscice pekaca, potem tu uporabimo dve
+navadni 28-polni podnozji kot konektorski par. Seveda naj bojo
+zice cim krajse, na samem TEXTOOL podnozju pa je treba vgraditi
+dva kondenzatorja po 100nF med Vcc (28) in GND (14) in med
+Vpp (1) in GND (14). Da bo napajalnik dal zahtevano napetost
+do 21V, mora biti notranja upornost tuljavic 470uH zadosti
+majhna (okoli 1ohm).
+     Pekac za EPROMe sicer ne potrebuje nobenih nastavitev,
+pred programiranjem EPROMov pa je treba najprej preveriti
+pravilno delovanje napajalnika. Ko ta ze pravilno deluje
+poskusimo najprej precitati ze sprogramiran EPROM in tako
+preizkusimo delovanje vhodo-izhodne enote in naslovnega
+stevca in sele nazadnje poskusimo zapeci prazen EPROM.
+
+3. Programska oprema vmesnika za rotator
+----------------------------------------
+     Vmesnik za antenski rotator vsebuje tudi svoj lastni
+program, zapecen v EPROMu 27C64 na ploscici vmesnika, ki
+omogoca sporazumevanje z racunalnikom in tudi izvrsevanje
+enostavnih ukazov, na primer postavljanje rotatorja v zeljeni
+polozaj. Na ta nacin lahko vmesnik zelo razbremeni glavni
+racunalnik. Opis nabora ukazov in njihvega delovanja
+bo zato zanimiv za vse, ki imajo DSP racunalnik in morajo
+nastaviti parametre programa TRACK, kot tudi za vse ostale,
+ki nameravajo uporabljati vmesnik s kaksnim drugim racunalnikom
+in napisati svoje lastne programe za krmiljenje vmesnika.
+     RS-232 vrata vmesnika uporabljajo naslednji format
+podatkov: 9600bps, 8 podatkovnih bitov, brez paritete, in en
+ali vec stop bitov v obeh smereh: za sprejem ukazov in za
+oddajo statusnega sporocila. Ukaze sprejema vmesnik iz RS-232
+izhoda TXD racunalnika. Izhod RTS je uporabljen za dodatno
+zascito: vmesnik bo vzel podatke za veljavne samo takrat,
+ko je RTS na visokem nivoju. Oba vhoda vmesnika sprejmeta tako
+RS-232 kot tudi CMOS (0 ali +5V) logicne nivoje.
+     Statusno sporocilo se oddaja na RXD vhod racunalnika.
+Pri tem je na DSR/CTS vhod racunalnika prikljuceno +5V vedno
+takrat, ko je vmesnik vkljucen. Pri prikljucitvi na druge
+racunalnike se lahko zgodi, da obmocje izhodnih signalov
+(0 do +5V) ne zadosca za krmiljenje RS-232 sprejemnika: v tem
+slucaju je treba dograditi pravi RS-232 oddajnik.
+     Vsi ukazi vmesniku vsebujejo en komandni bajt, ki opisuje
+sam ukaz. Temu lahko sledi parameter, ki je tudi dolzine enega
+bajta. Vsi nepoznani ukazi povzrocijo takojsen reset vmesnika.
+Reset postavi vrednost vseh spremenljivk na 0 in ustavi
+motorje rotatorja ter vsakrsno delovanje vmesnika.
+     Vse vrednosti parametrov in podatkov so 8-bitna stevila
+med 0 in 255, kar ustreza tudi locljivosti 8-bitnega A/D
+pretvornika. Ob pravilni nastavitvi napetosti s potenciometrov
+rotatorja je zato tocnost vmesnika omejena na 0.7 stopinj
+po azimutu in 0.35 stopinj po elevaciji, kar je vsekakor
+boljse od najboljsih zicnih potenciometrov v amaterskih
+rotatorjih.
+     Nabor ukazov vkljucuje naslednje ukaze:
+
+Ukaz 50H: Oddaja statusnega sporocila.
+Vmesnik odda racunalniku statusno sporocilo v dolzini 20
+bajtov. Ko vmesnik oddaja statusno sporocilo, ni dovoljen
+noben drug ukaz. Ukazu ne sledi noben parameter.
+20 podatkovnih bajtov vsebuje naslednje podatke:
+#1    Precitana vrednost porta A 82C55
+#2    Precitana vrednost porta C 82C55
+#3    Precitana vrednost porta B 82C55
+#4    Meritev AZ napetosti
+#5    Meritev EL napetosti
+#6    Meritev VAUX1 napetosti
+#7    Meritev VAUX2 napetosti
+#8    RS-232 RX pisalni kazalec
+#9    RS-232 RX bralni kazalec
+#10   Status ukaza (prvi bajt ukaza)
+#11   AZ flag: FFH=NEW_COMMAND, F0H=RIGHT, 0FH=LEFT, 00H=OFF
+#12   AZ: 8-bitna zeljena vrednost
+#13   AZ koeficient dusenja
+#14   AZ koeficient vztrajnosti
+#15   EL flag: FFH=NEW_COMMAND, F0H=UP, 0FH=DOWN, 00H=OFF
+#16   EL: 8-bitna zeljena vrednost
+#17   EL koeficient dusenja
+#19   EL koeficient vztrajnosti
+#19   AZ timer
+#20   EL timer
+
+Ukaz 51H: Nastavi AZ vrednost.
+Ukazu sledi parameter: zeljena vrednost azimuta, med 0 in 255.
+Ko vmesnik sprejme se parameter, zacne izvajati ukaz tako,
+da vkljuci motor azimutnega rotatorja v pravi smeri
+(levo/desno). Ukaz ne vpliva na istocasno izvajanje drugih
+ukazov.
+
+Ukaz 52H: Nastavi EL vrednost.
+Ukazu sledi parameter: zeljena vrednost elevacije, med 0 in
+255. Ko vmesnik srejme se parameter, zacne izvajati ukaz tako,
+da vkljuci motor elevacijskega rotatorja v pravi smeri
+(gor/dol). Ukaz ne vpliva na istocasno izvajanje drugih ukazov.
+
+Ukaz 53H: AZ koeficient dusenja.
+Ukazu sledi parameter: azimutni koeficient dusenja, med 0 in
+255. Ukaz ne vpliva na istocasno izvajanje drugih ukazov.
+
+Ukaz 54H: EL koeficient dusenja.
+Ukazu sledi parameter: elevacijski koeficient dusenja, med 0 in
+255. Ukaz ne vpliva na istocasno izvajanje drugih ukazov.
+
+Ukaz 55H: AZ koeficient vztrajnosti.
+Ukazu sledi parameter: azimutni koeficient vztrajnosti, med 0
+in 255. Ukaz ne vpliva na istocasno izvajanje drugih ukazov.
+
+Ukaz 56H: EL koeficient vztrajnosti.
+Ukazu sledi parameter: elevacijski koeficient vztrajnosti, med
+0 in 255. Ukaz ne vpliva na istocasno izvajanje drugih ukazov.
+
+Ukaz 57H: Postavi AUX izhode.
+Ukazu sledi parameter: AUX izhodi bojo postavljeni tako kot
+trije najnizji biti parametra. Stanje AUX izhodov resetira tudi
+ukaz 50H. Ukaz ne vpliva na istocasno izvajanje drugih ukazov.
+
+     Algoritem delovanja vmesnika za antenski rotator uposteva
+mehansko vztrajnost antenskega sistema in skusa zadusiti
+nepotrebno nihanje, zato je treba nastaviti tudi nekaj casovno
+odvisnih koeficientov dusenja. Vse casovne konstante v vmesniku
+so dolocene s hitrostjo A/D pretvorb. Casovna enota vmesnika
+je definirana kot 160 A/D pretvorb, kar pri danem taktu traja
+okoli 20ms. Vrednosti elevacije in azimuta se dolocijo kot
+povprecje zaporedja 64 meritev, pred vsako meritvijo pa A/D
+pretvornik opravi se 16 praznih pretvorbenih ciklov, kar da
+skupaj 160 A/D pretvorb.
+     Krmiljenja azimuta in elevacije uporabljata oba enak
+algoritem dusenja. Ko dobi vmesnik ukaz za nastavitev azimuta
+(51H) oziroma elevacije (52H), najprej postavi na nic vrednost
+odgovarjajocega timerja, zeljena vrednost pa se primerja s
+trenutno izmerjeno vrednostjo. Glede na rezultat primerjave
+vmesnik lahko vkljuci motorcek rotatorja v eni od obeh smeri.
+Vrednost timerja se poveca za ena v vsaki casovni enoti.
+Razlika med trenutno izmerjeno smerjo in zeljeno smerjo se
+pomnozi s koeficientom dusenja in se primerja s trenutno
+vsebino timerja. Ce je pomnozena razlika manjsa od vsebine
+timerja, se motorcek ustavi. Koeficient vztrajnosti pa doloca
+najvecjo dopustno vrednost timerja: preko te vrednosti se
+timer ne bo poveceval.
+     Koeficient dusenja zato doloca cas, za katerega se bo
+motorcek vkljucil pri majhnih popravkih smeri rotatorja.
+Prevelik koeficient dusenja bo zato povzrocil nihanje sistema,
+premajhen koeficient pa bo upocasnil sistem oziroma celo
+preprecil tocno nastavitev smeri.
+     Koeficient vztrajnosti je povezan z najvecjo hitrostjo, ki
+jo lahko doseze motorcek rotatorja. Nastaviti ga je treba vedno
+vecjega od koeficienta dusenja. Koeficient vztrajnosti deljen
+s koeficientom dusenja daje najmanjso razliko med zeljeno
+in trenutno vrednostjo smeri, nad katero bo motorcek ostal
+stalno vkljucen, vse dokler je razlika vecja od te meje.
+     Vsi koeficienti se po resetiranju vmesnika postavijo na 0.
+Koeficiente je treba zato naloziti z racunalnika prej kot
+vmesnik dobi ukaz za nastavitev azimuta (51H) ali elevacije
+(52H), sicer vmesnik ne more pravilno delovati. Ceprav zadosca
+nastaviti koeficiente le enkrat, jih je priporocljivo
+nastaviti z vsakim novim ukazom, ce se je vmesnik med tem
+slucajno zresetiral zaradi izpada napajanja oziroma napake
+pri prenosu na RS-232.
+
+4. Software: programi EPR in PARROT
+-----------------------------------
+     Ker operacijski sistem DSP racunalnika ne podpira pekaca
+za EPROMe, potrebuje le-ta svoj lastni uporabniski program EPR.
+Menu programa EPR je prikazan na Sliki 8. V menuju moramo
+najprej izbrati vrsto EPROMa. Pri tem je izbira programirne
+napetosti pomembna le v slucaju, ce hocemo EPROM programirati,
+pri citanju in preverjanju pa ta izbira ni vazna. Obicajno
+se EPROMi z oznako A na koncu stevilke programirajo ze pri
+napetosti 12.5V, ostali EPROMi pa pri 21V. V vsakem slucaju
 pa ob programiranju nepoznanega EPROMa najprej poskusimo
 z nizjo napetostjo, saj bi napetost 21V takoj unicila
 12.5V EPROM. Pri tem velja opozorilo, da so skoraj vsi 27256
