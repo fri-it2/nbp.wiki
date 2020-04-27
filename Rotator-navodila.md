@@ -212,25 +212,45 @@ Vmesnik odda racunalniku statusno sporocilo v dolzini 20
 bajtov. Ko vmesnik oddaja statusno sporocilo, ni dovoljen
 noben drug ukaz. Ukazu ne sledi noben parameter.
 20 podatkovnih bajtov vsebuje naslednje podatke:
+
 #1    Precitana vrednost porta A 82C55
+
 #2    Precitana vrednost porta C 82C55
+
 #3    Precitana vrednost porta B 82C55
+
 #4    Meritev AZ napetosti
+
 #5    Meritev EL napetosti
+
 #6    Meritev VAUX1 napetosti
+
 #7    Meritev VAUX2 napetosti
+
 #8    RS-232 RX pisalni kazalec
+
 #9    RS-232 RX bralni kazalec
+
 #10   Status ukaza (prvi bajt ukaza)
+
 #11   AZ flag: FFH=NEW_COMMAND, F0H=RIGHT, 0FH=LEFT, 00H=OFF
+
 #12   AZ: 8-bitna zeljena vrednost
+
 #13   AZ koeficient dusenja
+
 #14   AZ koeficient vztrajnosti
+
 #15   EL flag: FFH=NEW_COMMAND, F0H=UP, 0FH=DOWN, 00H=OFF
+
 #16   EL: 8-bitna zeljena vrednost
+
 #17   EL koeficient dusenja
+
 #19   EL koeficient vztrajnosti
+
 #19   AZ timer
+
 #20   EL timer
 
 Ukaz 51H: Nastavi AZ vrednost.
