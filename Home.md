@@ -36,4 +36,4 @@ latest, run the following commands:
 cd nbp
 mkvirtualenv nbp -p "$(which python3)" -a "$(pwd)" -r $(ls ./install/*.nbp | tail -1)
 ```
-To activate or exit virtual environment use these two commands: `workon nbp` & `deactivate`.
+To activate or exit virtual environment : `workon nbp` & `deactivate`.
