@@ -4,7 +4,7 @@
 * Python >= 3.6
 * git
 
-**Debian 9**
+**Ubuntu 18**
 ```bash
 sudo apt-get install build-essential libssl-dev libffi-dev python3-pip sshpass git
 ```
