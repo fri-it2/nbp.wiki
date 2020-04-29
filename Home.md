@@ -2,7 +2,6 @@
 ### Requirements
 
 * Python >= 3.6
-* Some additional packages
 * git
 
 **Debian 9**
