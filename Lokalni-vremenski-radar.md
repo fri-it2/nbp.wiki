@@ -1,1 +1,1 @@
-(\\(inline \frac{x}{y}\\)
+<a href="https://www.codecogs.com/eqnedit.php?latex=\frac{a}{c}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\frac{a}{c}" title="\frac{a}{c}" /></a>
