@@ -1,0 +1,1 @@
+(\\(inline \frac{x}{y}\\)
