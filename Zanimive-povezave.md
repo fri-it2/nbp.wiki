@@ -5,3 +5,4 @@
 [Polar plot](https://stackoverflow.com/questions/40327794/contour-density-plot-in-matplotlib-using-polar-coordinates/40328389)
 
 [Graph Optimization with NetworkX in Python](https://www.datacamp.com/community/tutorials/networkx-python-graph-tutorial)
+Python -OpenCV OCR and text recognition with Tesseract(https://www.pyimagesearch.com/2018/09/17/opencv-ocr-and-text-recognition-with-tesseract/)
