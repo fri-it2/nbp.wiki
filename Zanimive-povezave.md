@@ -9,3 +9,5 @@
 [Python -OpenCV OCR and text recognition with Tesseract](https://www.pyimagesearch.com/2018/09/17/opencv-ocr-and-text-recognition-with-tesseract/)
 
 [telnetlib — Telnet client](https://docs.python.org/3/library/telnetlib.html)
+
+[Vaje za kolena in kolke](https://www.youtube.com/watch?v=cllgABvLzkI)
