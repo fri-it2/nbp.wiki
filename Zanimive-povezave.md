@@ -13,3 +13,5 @@
 [Vaje za kolena in kolke](https://www.youtube.com/watch?v=cllgABvLzkI)
 
 [FRI Webinar: Globoko učenje v računalniškem vidu](https://video.arnes.si/portal/asset.zul?id=f1bWPbCWAkZZY1TZXjUEpWHB)
+
+[Time series forecasting-Tensorflow](https://www.tensorflow.org/tutorials/structured_data/time_series)
