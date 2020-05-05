@@ -11,3 +11,5 @@
 [telnetlib — Telnet client](https://docs.python.org/3/library/telnetlib.html)
 
 [Vaje za kolena in kolke](https://www.youtube.com/watch?v=cllgABvLzkI)
+
+[FRI Webinar: Globoko učenje v računalniškem vidu](https://video.arnes.si/portal/asset.zul?id=f1bWPbCWAkZZY1TZXjUEpWHB)
