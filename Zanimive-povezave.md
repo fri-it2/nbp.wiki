@@ -15,3 +15,5 @@
 [FRI Webinar: Globoko učenje v računalniškem vidu](https://video.arnes.si/portal/asset.zul?id=f1bWPbCWAkZZY1TZXjUEpWHB)
 
 [Time series forecasting-Tensorflow](https://www.tensorflow.org/tutorials/structured_data/time_series)
+
+[ASUS Releases Graphics Card That Could Actually Be Great For Open-Source NVIDIA Fans-ASUS' newest offering is the GT710-4H-SL-2GD5](https://www.phoronix.com/scan.php?page=news_item&px=Nouveau-K2020-Low-End-Card)
