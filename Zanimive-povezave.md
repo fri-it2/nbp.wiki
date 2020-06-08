@@ -17,4 +17,5 @@
 [Time series forecasting-Tensorflow](https://www.tensorflow.org/tutorials/structured_data/time_series)
 
 [ASUS Releases Graphics Card That Could Actually Be Great For Open-Source NVIDIA Fans-ASUS' newest offering is the GT710-4H-SL-2GD5](https://www.phoronix.com/scan.php?page=news_item&px=Nouveau-K2020-Low-End-Card)
+
 [Black](https://black.readthedocs.io/en/stable/)
