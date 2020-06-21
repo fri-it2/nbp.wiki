@@ -31,7 +31,7 @@ For MacOS also run: `echo '[ -r ~/.bashrc ] && source ~/.bashrc' >> .bash_profil
 In sub-folder `install/` we have different requirements files. To install the 
 latest, run the following commands:
 ```bash
-https://github.com/fri-it2/nbp.git
+git clone https://github.com/fri-it2/nbp.git
 cd nbp
 mkvirtualenv nbp -p "$(which python3)" -a "$(pwd)" -r $(ls ./install/*.nbp | tail -1)
 ```
